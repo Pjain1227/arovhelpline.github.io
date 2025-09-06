@@ -1,0 +1,1145 @@
+/* ========== Base / Typography ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+html, body, button, input, textarea, select,
+h1, h2, h3, h4, h5, h6, p, a, li, label, span, div {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 200;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #000;
+  line-height: 1.6;
+  text-align: center;
+}
+
+h1 { font-size: 2.6rem; margin: 1.2em 0 0.5em; }
+h2 { font-size: 1.9rem; margin: 1em 0; }
+h3 { font-size: 1.5rem; margin: 0.8em 0; }
+p  { font-size: 1rem; margin: 0.8em 0; color: #ddd; }
+a  { text-decoration: none; }
+
+/* ========== Navbar ========== */
+header nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1em 2em;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+  text-transform: lowercase;
+  color: #fff;
+  font-weight: 300;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2em;
+}
+
+.nav-links a {
+  color: #fff;
+  transition: opacity 0.2s;
+}
+
+.nav-links a:hover {
+  opacity: 0.6;
+}
+
+.nav-links a.active {
+  border-bottom: 1px solid rgba(255,255,255,0.6);
+}
+
+/* ========== Hero Background for All Pages ========== */
+body.home, body.text-page, body.appointment-page, body.community-page, body.about-page {
+  background: url("arovhelphero.jpg") no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  position: relative;
+}
+
+body.home::before, body.text-page::before, 
+body.appointment-page::before, body.community-page::before,
+body.about-page::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.40);
+  z-index: -1;
+}
+
+.hero-full {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 2em;
+  text-align: center;
+}
+
+.hero-full h1 {
+  font-size: 3rem;
+  margin-bottom: 2em;
+  color: #fff;
+}
+
+/* ========== Contact Options ========== */
+.contact-options {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.contact-option {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  padding: 2rem;
+  border-radius: 16px;
+  min-width: 250px;
+  transition: transform 0.3s ease;
+}
+
+.contact-option:hover {
+  transform: translateY(-5px);
+}
+
+.contact-option i {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.contact-option p {
+  font-size: 1.2rem;
+  margin: 0.5rem 0;
+}
+
+/* ========== Glass Buttons ========== */
+.btn, button {
+  display: inline-block;
+  padding: 1em 2em;
+  margin: 0.5em;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+  color: #fff;
+}
+
+.btn:hover, button:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.btn:active, button:active {
+  transform: scale(0.96);
+}
+
+.btn:disabled, button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.home-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1.5em;
+  flex-wrap: wrap;
+}
+
+/* ========== Forms & Inputs ========== */
+textarea, input[type="text"], input[type="tel"], input[type="email"] {
+  width: min(800px, 85%);
+  margin: 0.5em auto;
+  padding: 0.9em 1em;
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  display: block;
+}
+
+textarea::placeholder, input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+textarea:focus, input:focus {
+  outline: 2px solid rgba(255,255,255,0.3);
+}
+
+/* ========== Appointment Page Styles ========== */
+#calendar, #times, #email-form, #confirmation {
+  width: min(900px, 90%);
+  margin: 1.5em auto;
+  padding: 2em;
+  text-align: center;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+#calendar h3, #times h3 {
+  margin-top: 0;
+  color: #fff;
+}
+
+#email-form input {
+  width: min(400px, 90%);
+  margin: 1em auto;
+  padding: 1em;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  display: block;
+}
+
+#email-form input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#email-form input:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+#selected-appointment {
+  font-weight: 300;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.5em 1em;
+  border-radius: 8px;
+  display: inline-block;
+  margin: 0.5em 0;
+}
+
+#confirmation h3 {
+  color: #8f94fb;
+  margin-bottom: 1em;
+}
+
+#confirmation p {
+  margin-bottom: 1em;
+  font-size: 1.1rem;
+}
+
+#sent-email {
+  font-weight: 300;
+  color: #8f94fb;
+}
+
+.fully-booked {
+  opacity: 0.6;
+  background: rgba(255, 100, 100, 0.2) !important;
+  cursor: not-allowed;
+}
+
+.btn.fully-booked {
+  background: rgba(150, 150, 150, 0.3);
+  border-color: rgba(150, 150, 150, 0.5);
+}
+
+.btn.fully-booked:hover {
+  background: rgba(150, 150, 150, 0.3);
+  transform: none;
+  cursor: not-allowed;
+}
+
+/* ========== Community Page Styles ========== */
+body.community-page::before {
+  background: rgba(0, 0, 0, 0.85);
+}
+
+.forum-intro {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #ddd;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-form {
+  width: min(800px, 90%);
+  margin: 2rem auto;
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+}
+
+.post-form textarea {
+  width: 100%;
+  min-height: 120px;
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  color: #fff;
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.post-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.post-form textarea:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.posts-container {
+  width: min(800px, 90%);
+  margin: 2rem auto;
+}
+
+.no-posts {
+  text-align: center;
+  padding: 2rem;
+  color: #aaa;
+  font-style: italic;
+}
+
+.post {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(15px);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.post-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.anonymous-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8f94fb, #4e54c8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  margin-right: 12px;
+}
+
+.anonymous-avatar.small {
+  width: 30px;
+  height: 30px;
+  font-size: 0.8rem;
+}
+
+.anonymous-name {
+  font-weight: 500;
+  color: #fff;
+}
+
+.post-time, .reply-time {
+  font-size: 0.8rem;
+  color: #aaa;
+}
+
+.delete-btn {
+  background: rgba(255, 100, 100, 0.2);
+  border: none;
+  color: #ff6464;
+  padding: 0.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-left: 8px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 100, 100, 0.3);
+}
+
+.post-content {
+  margin-bottom: 1rem;
+}
+
+.post-content p {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: #fff;
+  margin: 0;
+}
+
+.post-actions {
+  margin-bottom: 1rem;
+}
+
+.reply-toggle-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #8f94fb;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.reply-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.reply-form {
+  margin: 1rem 0;
+}
+
+.reply-form textarea {
+  width: 100%;
+  min-height: 80px;
+  margin-bottom: 0.5rem;
+  padding: 0.8rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: #fff;
+  font-size: 0.9rem;
+  resize: vertical;
+}
+
+.reply-btn {
+  padding: 0.5rem 1.5rem;
+  font-size: 0.9rem;
+}
+
+.replies {
+  margin-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 1rem;
+}
+
+.reply {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-bottom: 0.8rem;
+  position: relative;
+}
+
+.reply[data-depth="0"] { margin-left: 0; }
+.reply[data-depth="1"] { margin-left: 30px; background: rgba(255, 255, 255, 0.04); }
+.reply[data-depth="2"] { margin-left: 60px; background: rgba(255, 255, 255, 0.03); }
+.reply[data-depth="3"] { margin-left: 90px; background: rgba(255, 255, 255, 0.02); }
+
+.reply-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.5rem;
+  justify-content: space-between;
+}
+
+.reply-info {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  margin-right: 10px;
+}
+
+.reply-to-reply-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #8f94fb;
+  padding: 0.4rem;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 0.8rem;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+  margin-left: 10px;
+}
+
+.reply-to-reply-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.reply-content p {
+  color: #ddd;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.nested-replies {
+  margin-top: 0.8rem;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  padding-left: 15px;
+}
+
+.reply .reply-form {
+  margin: 0.8rem 0 0 0;
+}
+
+.reply .reply-form textarea {
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+  min-height: 60px;
+}
+
+.nested-replies .reply {
+  margin-top: 0.5rem;
+}
+
+.reply-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.reply-to-reply-btn, .delete-btn {
+  flex-shrink: 0;
+}
+
+/* ========== Mobile Responsive Styles ========== */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+    background: #000; /* Solid black background for body */
+  }
+  
+  .container {
+    width: 95%;
+    padding: 10px;
+  }
+  
+  /* Solid black header for mobile */
+  header {
+    background: #000 !important;
+    backdrop-filter: none !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  header nav {
+    padding: 10px 15px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .nav-links {
+    gap: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .nav-links a {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  
+  /* Background image container - no glass effect */
+  body.home::before, body.text-page::before, 
+  body.appointment-page::before, body.community-page::before,
+  body.about-page::before {
+    content: "";
+    position: fixed;
+    top: 70px; /* Start below header */
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    background: url("arovhelphero.jpg") no-repeat center center;
+    background-size: cover;
+    z-index: -2;
+  }
+  
+  /* Dark overlay for background image only */
+  body.home::after, body.appointment-page::after, 
+  body.community-page::after, body.about-page::after {
+    content: "";
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    background: rgba(0, 0, 0, 0.5); /* Standard overlay */
+    z-index: -1;
+  }
+  
+  /* DARKER overlay specifically for Text page */
+  body.text-page::after {
+    content: "";
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    background: rgba(0, 0, 0, 0.7); /* Darker overlay for text page */
+    z-index: -1;
+  }
+  
+  /* Content positioning - starts below header */
+  .hero-full {
+    background: transparent; /* No background on main container */
+    margin: 70px 1rem 1rem 1rem;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 70px - 2rem); /* Subtract header and margins */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .hero-full h1, .hero-full h2 {
+    font-size: 1.8rem !important;
+    margin-bottom: 1em !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); /* Better text visibility */
+  }
+  
+  /* Ensure buttons maintain glass style on mobile */
+  .btn, button {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 0.8em 1.5em;
+    font-size: 1rem;
+    margin: 0.3em;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+  }
+  
+  /* Adjust various elements for mobile - glass containers only */
+  #calendar, #times, #email-form, #confirmation,
+  .post-form, .posts-container,
+  .contact-option {
+    width: 95%;
+    padding: 1em;
+    margin: 1em auto;
+    background: rgba(255, 255, 255, 0.1) !important; /* Glass effect */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 16px;
+  }
+  
+  #calendar .btn {
+    width: 100%;
+    margin-bottom: 8px;
+    padding: 10px;
+  }
+  
+  .contact-options {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .contact-option, .post, .reply {
+    width: 100%;
+    max-width: none;
+    background: rgba(255, 255, 255, 0.1) !important; /* Glass effect */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 16px;
+  }
+  
+  .reply[data-depth="1"] { margin-left: 15px; }
+  .reply[data-depth="2"] { margin-left: 30px; }
+  .reply[data-depth="3"] { margin-left: 45px; }
+  
+  textarea, input[type="text"], input[type="tel"], input[type="email"] {
+    width: 95%;
+    padding: 0.8em;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  
+  .reply-actions {
+    flex-direction: column;
+    gap: 3px;
+  }
+  
+  .reply-to-reply-btn, .delete-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 8px 10px;
+  }
+  
+  header nav {
+    padding: 5px 10px;
+  }
+  
+  .logo {
+    font-size: 1.3rem;
+  }
+  
+  /* Adjust for smaller header height */
+  body.home::before, body.text-page::before, 
+  body.appointment-page::before, body.community-page::before,
+  body.about-page::before {
+    top: 60px;
+    height: calc(100% - 60px);
+  }
+  
+  body.home::after, body.appointment-page::after, 
+  body.community-page::after, body.about-page::after {
+    top: 60px;
+    height: calc(100% - 60px);
+    background: rgba(0, 0, 0, 0.5); /* Standard overlay */
+  }
+  
+  /* DARKER overlay specifically for Text page on smaller screens */
+  body.text-page::after {
+    top: 60px;
+    height: calc(100% - 60px);
+    background: rgba(0, 0, 0, 0.7); /* Darker overlay for text page */
+  }
+  
+  .hero-full {
+    margin: 60px 0.8rem 0.8rem 0.8rem;
+    padding: 1.2rem;
+    min-height: calc(100vh - 60px - 1.6rem);
+  }
+  
+  .hero-full h1, .hero-full h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+  
+  .nav-links {
+    gap: 0.5em;
+  }
+  
+  .nav-links a {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+  
+  .post, .reply {
+    padding: 0.8em;
+  }
+  
+  #calendar .btn {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero-full {
+    padding: 1rem;
+  }
+  
+  .hero-full h1, .hero-full h2 {
+    font-size: 1.4rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+  
+  .contact-options {
+    flex-direction: column;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn, .nav-links a, .reply-toggle-btn, .reply-to-reply-btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  textarea, input[type="text"], input[type="tel"], input[type="email"] {
+    min-height: 44px;
+    padding: 12px;
+  }
+}
+/* ========== Mobile Responsive Styles ========== */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+    background: #000;
+  }
+  
+  .container {
+    width: 95%;
+    padding: 10px;
+  }
+  
+  header {
+    background: #000 !important;
+    backdrop-filter: none !important;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+  
+  header nav {
+    padding: 10px 15px;
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .nav-links {
+    gap: 1em;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .nav-links a {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+  
+  /* Background image container */
+  body.home::before, body.text-page::before, 
+  body.appointment-page::before, body.community-page::before,
+  body.about-page::before {
+    content: "";
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    background: url("arovhelphero.jpg") no-repeat center center;
+    background-size: cover;
+    z-index: -2;
+  }
+  
+  /* Dark overlay for background image only */
+  body.home::after, body.appointment-page::after, 
+  body.community-page::after, body.about-page::after {
+    content: "";
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    background: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
+  
+  /* DARKER overlay specifically for Text page */
+  body.text-page::after {
+    content: "";
+    position: fixed;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 70px);
+    background: rgba(0, 0, 0, 0.7);
+    z-index: -1;
+  }
+  
+  /* Content positioning */
+  .hero-full {
+    background: transparent;
+    margin: 70px 1rem 1rem 1rem;
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+    min-height: calc(100vh - 70px - 2rem);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .hero-full h1, .hero-full h2 {
+    font-size: 1.8rem !important;
+    margin-bottom: 1em !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Calendar Grid Layout */
+  #calendar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.8rem;
+    width: 95%;
+    padding: 1rem;
+  }
+  
+  #calendar h3 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+  
+  #calendar .btn {
+    width: 100%;
+    margin: 0;
+    padding: 1rem 0.5rem;
+    font-size: 0.9rem;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    word-break: break-word;
+    line-height: 1.3;
+  }
+  
+  /* Times grid layout */
+  #times {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.8rem;
+    width: 95%;
+    padding: 1rem;
+  }
+  
+  #times h3 {
+    grid-column: 1 / -1;
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.4rem;
+  }
+  
+  #times .btn {
+    width: 100%;
+    margin: 0;
+    padding: 0.8rem 0.5rem;
+    font-size: 0.9rem;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  /* Ensure buttons maintain glass style */
+  .btn, button {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    padding: 0.8em 1.5em;
+    font-size: 1rem;
+    margin: 0.3em;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+  }
+  
+  /* Adjust various elements for mobile */
+  #email-form, #confirmation,
+  .post-form, .posts-container,
+  .contact-option {
+    width: 95%;
+    padding: 1em;
+    margin: 1em auto;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 16px;
+  }
+  
+  .contact-options {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .contact-option, .post, .reply {
+    width: 100%;
+    max-width: none;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 16px;
+  }
+  
+  .reply[data-depth="1"] { margin-left: 15px; }
+  .reply[data-depth="2"] { margin-left: 30px; }
+  .reply[data-depth="3"] { margin-left: 45px; }
+  
+  textarea, input[type="text"], input[type="tel"], input[type="email"] {
+    width: 95%;
+    padding: 0.8em;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+  }
+  
+  .reply-actions {
+    flex-direction: column;
+    gap: 3px;
+  }
+  
+  .reply-to-reply-btn, .delete-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.7rem;
+  }
+}
+
+/* For very small screens */
+@media (max-width: 380px) {
+  #calendar {
+    grid-template-columns: 1fr;
+  }
+  
+  #times {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* For tablet and larger mobile in landscape */
+@media (max-width: 768px) and (orientation: landscape) {
+  #calendar {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  #times {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 8px 10px;
+  }
+  
+  header nav {
+    padding: 5px 10px;
+  }
+  
+  .logo {
+    font-size: 1.3rem;
+  }
+  
+  /* Adjust for smaller header height */
+  body.home::before, body.text-page::before, 
+  body.appointment-page::before, body.community-page::before,
+  body.about-page::before {
+    top: 60px;
+    height: calc(100% - 60px);
+  }
+  
+  body.home::after, body.appointment-page::after, 
+  body.community-page::after, body.about-page::after {
+    top: 60px;
+    height: calc(100% - 60px);
+    background: rgba(0, 0, 0, 0.5);
+  }
+  
+  /* DARKER overlay specifically for Text page on smaller screens */
+  body.text-page::after {
+    top: 60px;
+    height: calc(100% - 60px);
+    background: rgba(0, 0, 0, 0.7);
+  }
+  
+  .hero-full {
+    margin: 60px 0.8rem 0.8rem 0.8rem;
+    padding: 1.2rem;
+    min-height: calc(100vh - 60px - 1.6rem);
+  }
+  
+  .hero-full h1, .hero-full h2 {
+    font-size: 1.5rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+  
+  .nav-links {
+    gap: 0.5em;
+  }
+  
+  .nav-links a {
+    font-size: 0.8rem;
+    padding: 5px 10px;
+  }
+  
+  .post, .reply {
+    padding: 0.8em;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  .hero-full {
+    padding: 1rem;
+  }
+  
+  .hero-full h1, .hero-full h2 {
+    font-size: 1.4rem !important;
+    margin-bottom: 0.8rem !important;
+  }
+  
+  .contact-options {
+    flex-direction: column;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .btn, .nav-links a, .reply-toggle-btn, .reply-to-reply-btn {
+    min-height: 44px;
+    min-width: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  textarea, input[type="text"], input[type="tel"], input[type="email"] {
+    min-height: 44px;
+    padding: 12px;
+  }
+}

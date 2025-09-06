@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Community Forum</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="community-page">
+  <header>
+    <nav>
+      <a href="index.html" class="logo">arov helpline</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="appointment.html">Set Appointment</a>
+        <a href="community.html" class="active">Community</a>
+        <a href="text.html">Text </a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero-full">
+    <h2>Anonymous Community Support</h2>
+    <p class="forum-intro">Share your thoughts, ask for advice, or offer support to others. All posts are anonymous.</p>
+    
+    <form id="postForm" class="post-form">
+      <textarea placeholder="Write your message here..." required></textarea>
+      <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Post Message</button>
+    </form>
+    
+    <div id="posts" class="posts-container"></div>
+  </div>
+
+  <script>
+    // Initialize posts from localStorage or empty array
+    let posts = JSON.parse(localStorage.getItem('communityPosts')) || [];
+    const form = document.getElementById('postForm');
+    const postsDiv = document.getElementById('posts');
+
+    // Generate a random user identifier that persists for this browser session
+    function getUserId() {
+      let userId = sessionStorage.getItem('anonymousUserId');
+      if (!userId) {
+        userId = 'user_' + Math.random().toString(36).substr(2, 9);
+        sessionStorage.setItem('anonymousUserId', userId);
+      }
+      return userId;
+    }
+
+    // Render all posts
+    function renderPosts() {
+      postsDiv.innerHTML = '';
+      
+      if (posts.length === 0) {
+        postsDiv.innerHTML = '<div class="no-posts"><p>No posts yet. Be the first to share something!</p></div>';
+        return;
+      }
+      
+      // Show newest posts first
+      const reversedPosts = [...posts].reverse();
+      
+      reversedPosts.forEach((post, index) => {
+        const actualIndex = posts.length - 1 - index; // Get original index
+        const postElement = document.createElement('div');
+        postElement.classList.add('post');
+        postElement.dataset.id = actualIndex;
+        
+        // Format timestamp
+        const postDate = new Date(post.timestamp);
+        const formattedDate = postDate.toLocaleDateString() + ' at ' + postDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        let postHTML = `
+          <div class="post-header">
+            <div class="anonymous-avatar">${post.userId.substr(5, 2).toUpperCase()}</div>
+            <div class="post-info">
+              <span class="anonymous-name">Anonymous</span>
+              <span class="post-time">${formattedDate}</span>
+            </div>
+        `;
+        
+        // Add delete button if this is the user's post
+        if (post.userId === getUserId()) {
+          postHTML += `<button class="delete-btn" onclick="deleteMessage(${actualIndex}, null)"><i class="fas fa-trash"></i></button>`;
+        }
+        
+        postHTML += `
+          </div>
+          <div class="post-content">
+            <p>${escapeHtml(post.text)}</p>
+          </div>
+          <div class="post-actions">
+            <button class="reply-toggle-btn" onclick="toggleReplyForm(${actualIndex}, null)">
+              <i class="fas fa-reply"></i> Reply
+            </button>
+          </div>
+          <div class="reply-form" id="reply-form-${actualIndex}-null" style="display: none;">
+            <textarea placeholder="Write your reply..." id="reply-text-${actualIndex}-null"></textarea>
+            <button class="btn reply-btn" onclick="addReply(${actualIndex}, null)">Post Reply</button>
+          </div>
+          <div class="replies">
+        `;
+        
+        // Add replies if they exist
+        if (post.replies && post.replies.length > 0) {
+          postHTML += renderReplies(post.replies, actualIndex);
+        }
+        
+        postHTML += `</div></div>`;
+        postElement.innerHTML = postHTML;
+        postsDiv.appendChild(postElement);
+      });
+    }
+
+    // Recursively render replies and nested replies
+    function renderReplies(replies, postIndex, parentReplyPath = null, depth = 0) {
+      let repliesHTML = '';
+      
+      replies.forEach((reply, replyIndex) => {
+        const replyDate = new Date(reply.timestamp);
+        const formattedReplyDate = replyDate.toLocaleDateString() + ' at ' + replyDate.toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+        
+        // Calculate the full path to this reply
+        const fullReplyPath = parentReplyPath !== null ? `${parentReplyPath}-${replyIndex}` : `${replyIndex}`;
+        
+        repliesHTML += `
+          <div class="reply ${depth > 0 ? 'nested-reply' : ''}" data-depth="${depth}">
+            <div class="reply-header">
+              <div class="anonymous-avatar small">${reply.userId.substr(5, 2).toUpperCase()}</div>
+              <div class="reply-info">
+                <span class="anonymous-name">Anonymous</span>
+                <span class="reply-time">${formattedReplyDate}</span>
+              </div>
+              <div class="reply-actions">
+                <button class="reply-to-reply-btn" onclick="toggleReplyForm(${postIndex}, '${fullReplyPath}')">
+                  <i class="fas fa-reply"></i>
+                </button>
+                ${reply.userId === getUserId() ? 
+                  `<button class="delete-btn" onclick="deleteMessage(${postIndex}, '${fullReplyPath}')">
+                    <i class="fas fa-trash"></i>
+                  </button>` : ''}
+              </div>
+            </div>
+            <div class="reply-content">
+              <p>${escapeHtml(reply.text)}</p>
+            </div>
+            <div class="reply-form" id="reply-form-${postIndex}-${fullReplyPath}" style="display: none;">
+              <textarea placeholder="Write your reply..." id="reply-text-${postIndex}-${fullReplyPath}"></textarea>
+              <button class="btn reply-btn" onclick="addReply(${postIndex}, '${fullReplyPath}')">Post Reply</button>
+            </div>
+        `;
+        
+        // Recursively render nested replies
+        if (reply.replies && reply.replies.length > 0) {
+          repliesHTML += `<div class="nested-replies">`;
+          repliesHTML += renderReplies(reply.replies, postIndex, fullReplyPath, depth + 1);
+          repliesHTML += `</div>`;
+        }
+        
+        repliesHTML += `</div>`;
+      });
+      
+      return repliesHTML;
+    }
+
+    // Toggle reply form visibility
+    function toggleReplyForm(postIndex, replyPath) {
+      const replyForm = document.getElementById(`reply-form-${postIndex}-${replyPath}`);
+      replyForm.style.display = replyForm.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Add a new reply (to a post or to another reply)
+    function addReply(postIndex, replyPath) {
+      const replyText = document.getElementById(`reply-text-${postIndex}-${replyPath}`).value.trim();
+      
+      if (!replyText) {
+        alert('Please write a reply before posting.');
+        return;
+      }
+      
+      const newReply = {
+        text: replyText,
+        userId: getUserId(),
+        timestamp: new Date().toISOString(),
+        replies: []
+      };
+      
+      // Add reply to the appropriate location
+      if (replyPath === null) {
+        // Replying to the main post
+        if (!posts[postIndex].replies) {
+          posts[postIndex].replies = [];
+        }
+        posts[postIndex].replies.push(newReply);
+      } else {
+        // Replying to another reply - navigate to the correct position
+        const pathParts = replyPath.split('-');
+        let currentLevel = posts[postIndex].replies;
+        
+        for (let i = 0; i < pathParts.length; i++) {
+          currentLevel = currentLevel[parseInt(pathParts[i])].replies;
+        }
+        
+        currentLevel.push(newReply);
+      }
+      
+      savePosts();
+      renderPosts();
+    }
+
+    // Delete any message (post or reply)
+    function deleteMessage(postIndex, replyPath) {
+      if (!confirm('Are you sure you want to delete this message?')) {
+        return;
+      }
+      
+      if (replyPath === null) {
+        // Delete main post
+        if (posts[postIndex].userId === getUserId()) {
+          posts.splice(postIndex, 1);
+          savePosts();
+          renderPosts();
+        } else {
+          alert('You can only delete your own messages.');
+        }
+      } else {
+        // Delete reply - navigate to the correct position
+        const pathParts = replyPath.split('-');
+        let currentLevel = posts[postIndex];
+        
+        // Navigate to the parent of the message to delete
+        for (let i = 0; i < pathParts.length - 1; i++) {
+          currentLevel = currentLevel.replies[parseInt(pathParts[i])];
+        }
+        
+        // Check if the last message belongs to the current user
+        const lastIndex = parseInt(pathParts[pathParts.length - 1]);
+        if (currentLevel.replies[lastIndex].userId === getUserId()) {
+          currentLevel.replies.splice(lastIndex, 1);
+          savePosts();
+          renderPosts();
+        } else {
+          alert('You can only delete your own messages.');
+        }
+      }
+    }
+
+    // Create a new post
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = form.querySelector('textarea').value.trim();
+      
+      if (!text) {
+        alert('Please write something before posting.');
+        return;
+      }
+      
+      const newPost = {
+        text: text,
+        userId: getUserId(),
+        timestamp: new Date().toISOString(),
+        replies: []
+      };
+      
+      posts.push(newPost);
+      savePosts();
+      renderPosts();
+      form.reset();
+    });
+
+    // Save posts to localStorage
+    function savePosts() {
+      localStorage.setItem('communityPosts', JSON.stringify(posts));
+    }
+
+    // Helper function to escape HTML (prevent XSS)
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    // Initial render
+    renderPosts();
+  </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Set Appointment</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body class="appointment-page">
+  <header>
+    <nav>
+      <a href="index.html" class="logo">arov helpline</a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="appointment.html" class="active">Set Appointment</a>
+        <a href="community.html">Community</a>
+        <a href="text.html">Text </a>
+        <a href="about.html">About</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero-full">
+    <h2>Schedule an Appointment</h2>
+    <div id="calendar"></div>
+    <div id="times"></div>
+    
+    <div id="email-form" style="display: none;">
+      <h3>Almost Done!</h3>
+      <p>Your selected appointment: <span id="selected-appointment"></span></p>
+      <p>Please provide your email to confirm and receive reminders:</p>
+      <input type="email" id="user-email" placeholder="Your email address" required>
+      <button id="confirm-btn" class="btn">Confirm Appointment</button>
+    </div>
+    
+    <div id="confirmation" style="display: none;">
+      <h3>Appointment Confirmed! 🎉</h3>
+      <div class="confirmation-details">
+        <p>This is your Zoom link: <a href="#" id="zoom-link">https://zoom.us/j/arovhelpline12345</a></p>
+        <p>For our 15-minute session on <span id="session-datetime"></span></p>
+        <p class="reminder-note">We'll send reminders to <span id="user-email-display"></span> the day before and on the day of your appointment.</p>
+      </div>
+      <button id="new-appointment" class="btn">Schedule Another Appointment</button>
+    </div>
+  </div>
+</body>
+</html>
